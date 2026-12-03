@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年12月上海徐家汇两日步行</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0;
+    background: #f3f6f6;
+    color: #193b43;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 840px; margin: auto; padding: 16px; }
+  header {
+    padding: 30px;
+    background: #153e4a;
+    color: #fff;
+    border-radius: 16px;
+  }
+  header small { display: block; letter-spacing: .12em; color: #c5e0df; }
+  h1 { font-size: clamp(27px, 5vw, 40px); line-height: 1.22; margin: 8px 0 14px; }
+  header p { margin: 8px 0; }
+  header .route { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+  header .route span { color: #c5e0df; padding: 0 4px; font-weight: 500; }
+  h2 { font-size: 23px; line-height: 1.35; margin: 4px 0 10px; }
+  h3 { font-size: 17px; margin: 14px 0 5px; }
+  section, nav {
+    padding: 19px;
+    background: #fff;
+    border-radius: 13px;
+    margin: 13px 0;
+  }
+  a { color: #11616a; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  p, li, dd, h1, h2, h3 { overflow-wrap: break-word; }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  nav a {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 9px;
+    background: #e4f0ed;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #174d56;
+  }
+  nav a b { display: block; color: #617b80; font-size: 13px; }
+  .daily { padding: 22px; scroll-margin-top: 12px; }
+  .daily h2 { font-size: 26px; }
+  section[id], .row[id] { scroll-margin-top: 12px; }
+  .day { font-size: 14px; color: #3b6968; }
+  .row {
+    padding: 14px 0 14px 15px;
+    border-left: 2px solid #c5dcd9;
+    margin-left: 5px;
+    position: relative;
+  }
+  .row:before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #33877d;
+    border-radius: 100%;
+    position: absolute;
+    left: -5px;
+    top: 22px;
+  }
+  .row time {
+    display: block;
+    color: #146364;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .row strong { font-size: 18px; }
+  .row p { margin: 3px 0; }
+  .row ul, .row ol, .pcard ol { margin: 4px 0 2px; }
+  .row ol, .pcard ol { padding-left: 21px; }
+  .warn, .back {
+    border-left: 4px solid #b25c17;
+    padding: 9px 12px;
+    background: #fff2d9;
+    margin: 10px 0;
+  }
+  .back { border-color: #347b74; background: #e8f4f0; }
+  .warn b, .back b { display: block; }
+  .ok {
+    background: #e8f4f0;
+    border-left: 4px solid #347b74;
+    padding: 9px 12px;
+    margin: 10px 0;
+  }
+  .booked, .alt {
+    display: inline-block;
+    background: #e8f4f0;
+    color: #24584e;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 4px;
+    vertical-align: 1px;
+  }
+  .alt { background: #e4f0ed; color: #174d56; }
+  .note, .muted { color: #536865; font-size: 13px; }
+  .note { display: block; }
+  .links { font-size: 14px; }
+  .links a { margin: 4px 12px 4px 0; display: inline-block; }
+  .home { font-size: 14px; }
+  p { margin: 7px 0; }
+  li { margin: 6px 0; }
+  ul { padding-left: 21px; }
+  .memo { list-style: none; padding: 0; margin: 8px 0 0; }
+  .memo li { margin: 0; padding: 9px 0; border-top: 1px solid #d7e3e0; }
+  .memo li.hot {
+    border: 0;
+    border-left: 4px solid #b25c17;
+    background: #fff2d9;
+    padding: 9px 12px;
+    margin: 8px 0;
+  }
+  .tbc {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #fff2d9;
+    color: #8a4b12;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    vertical-align: baseline;
+  }
+  .pcards { display: grid; gap: 10px; margin: 8px 0 2px; }
+  .pcard {
+    background: #f4faf8;
+    border: 1px solid #d3e4e0;
+    border-left: 4px solid #347b74;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .pcard h3 { margin: 0 0 6px; font-size: 16.5px; line-height: 1.35; color: #153e4a; }
+  .pcard .when { display: block; margin-top: 2px; color: #3b6968; font-size: 13px; font-weight: 600; }
+  .pcard p { margin: 6px 0; }
+  .pcard ul { margin: 6px 0 0; }
+  .pcard li { margin: 4px 0; }
+  .facts { margin: 10px 0; }
+  .facts div { padding: 8px 0; border-top: 1px solid #d7e3e0; }
+  .facts dt { font-size: 13px; color: #3b6968; font-weight: 700; }
+  .facts dd { margin: 2px 0 0; }
+  @media (max-width: 540px) {
+    main { padding: 9px; }
+    section, nav { padding: 13px; }
+    .daily { padding: 16px; }
+    header { padding: 20px; }
+    .row strong { font-size: 16px; }
+    .pcard { padding: 11px 12px; }
+    nav { grid-template-columns: 1fr 1fr; }
+    nav a { font-size: 14px; padding: 8px; }
+  }
+  @media print {
+    body, main { background: #fff; padding: 0; }
+    header { color: #143c40; background: #e8f4f0; border: 1px solid #b7ceca; }
+    header small, header .route span { color: #347b74; }
+    nav, .home { display: none; }
+    section.daily { break-before: page; }
+    .row, .warn, .back, .ok, .pcard, .memo li.hot { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main id="top">
+  <header>
+    <small>马建堃 · 一人 · 2026 年 12 月 6 — 7 日</small>
+    <p class="route">北京首都 T2 <span>→</span> 虹桥 T2 <span>→</span> 徐家汇 <span>→</span> 虹桥 T2</p>
+    <h1>上海徐家汇两日步行</h1>
+    <p>周日面试，其余时间在徐家汇走路拍照。Fujifilm X-T4，默认 XF16-55mm F2.8。行李只有一个双肩包，一路背着。</p>
+  </header>
+
+  <section id="memo">
+    <div class="day">先看这几条</div>
+    <h2>时间备忘</h2>
+    <ul class="memo">
+      <li class="hot"><b>周日 13:10 前离开餐桌</b>，13:30–13:40 到面试楼。面试 14:00 开始，预计 16:00 前结束。</li>
+      <li class="hot"><b>周日 16:30–17:20</b> 留在书院阳台等日落。武康大楼放到晚饭前拍夜景。</li>
+      <li class="hot"><b>周一 12:00 前退房。</b>15:15 回酒店取行李，15:30 出发。按 16:30 到虹桥 T2 倒推，最晚不要过 17:00。</li>
+      <li>折叠伞。周日穿薄，周一加一层。衣服按走路和拍照来准备，面试也这样穿。</li>
+      <li>默认带 XF16-55mm F2.8。XF70-300mm 不是必须，只在武康大楼源点广场想拉近船头立面时有用。不要用长焦拍住户阳台。</li>
+      <li>教堂周日、周一不参观。周一不要为已经闭馆的博物馆改路线。</li>
+      <li>地铁票价用「Metro 大都会」或「随申行」查，不要记旧价。</li>
+      <li>Franck 晚饭前打电话：<a href="tel:021-6437-6465">021-6437-6465</a>。</li>
+      <li>港汇鼎泰丰、上海小南国已经停业，不要去。</li>
+      <li>不排外滩。周一有雨，来回都要坐地铁，会挤占返程缓冲。</li>
+    </ul>
+
+    <h3>天气</h3>
+    <p class="muted">核查日期 2026-12-03，时区亚洲/上海。</p>
+    <div class="pcards">
+      <article class="pcard">
+        <h3>12/06 周日</h3>
+        <p class="when">日出 06:38 · 日落 16:51</p>
+        <p>白天多云，异常偏暖，最高约 27°C。面试到日落前大体不雨。约 20:00 后可能转小雨，最低约 14°C。</p>
+        <p>薄衣服。傍晚走衡山路，正好赶上路灯亮起。</p>
+      </article>
+      <article class="pcard">
+        <h3>12/07 周一</h3>
+        <p class="when">日出 06:39 · 日落 16:51</p>
+        <p>早有雨，中午后可能转多云，傍晚明显转凉。中央气象台徐家汇站当时写全天小雨，最高 18°C / 最低 11°C。另一路预报把周一下午画得更晴，以出行前再看一眼为准。<span class="tbc">未核实</span></p>
+        <p>加一层，带折叠伞。</p>
+      </article>
+    </div>
+    <p class="links"><a href="https://www.nmc.cn/publish/forecast/ASH/xujiahui.html">中央气象台徐家汇预报</a></p>
+  </section>
+
+  <nav aria-label="按日期跳转">
+    <a href="#sun"><b>12/06</b>周日面试</a>
+    <a href="#mon"><b>12/07</b>周一返程</a>
+    <a href="#hotel"><b>住宿</b>禧玥酒店</a>
+    <a href="#metro"><b>地铁</b>票价截载</a>
+    <a href="#open"><b>核对</b>未核实</a>
+    <a href="#memo"><b>先看</b>时间备忘</a>
+  </nav>
+
+  <section class="daily" id="sun">
+    <div class="day">12 月 6 日 · 周日　｜　上海徐家汇禧玥酒店</div>
+    <h2>落地、面试、日落</h2>
+    <p>日落 16:51。薄衣服，带折叠伞。约 20:00 后可能小雨。蓝调只有日落前后一小段，不要在教堂和武康大楼两头都想赶上。日落优先给天主堂和书院，武康大楼放到晚饭前的夜景。</p>
+
+    <div class="row">
+      <time>08:25–10:35</time>
+      <strong>北京首都 T2 → 虹桥 T2</strong>
+      <p>HU7603。08:25 北京首都 T2 起飞，10:35 上海虹桥 T2 到达。</p>
+    </div>
+
+    <div class="row" id="sun-metro">
+      <time>落地后</time>
+      <strong>虹桥 T2 → 禧玥酒店</strong>
+      <p>酒店在徐汇区蒲汇塘路 118 号，蒲汇塘路与文定路路口。周日 14:00 前房间未必好，包继续背着。面试前的时间不要排满。</p>
+      <ol>
+        <li>出到达口，按指示下到 B1，进「虹桥 2 号航站楼」站。上海市交通委员会攻略写这段步行约 5 分钟。</li>
+        <li>乘 10 号线往基隆路 / 新江湾城方向（东行），到虹桥路。途经虹桥 1 号航站楼、上海动物园、龙溪路、水城路、伊犁路、宋园路，共 7 站。车程约 16 分钟。<span class="tbc">未核实</span> 这个分钟数来自首班车时刻差和转载时刻表，不是申通官网页当趟查询。</li>
+        <li>在虹桥路换乘 3 号线或 4 号线，一站到宜山路，约 3 分钟。<span class="tbc">未核实</span> 来自站点首末班表，同样不是当趟查询。</li>
+        <li>宜山路出站步行到酒店。携程写约 650 米、约 10 分钟。有日文渠道写 3 号口约 5 分钟，以 10 分钟留余量为宜。</li>
+      </ol>
+      <p>若托运行李顺利，较稳的到店窗口是 12:00–12:20。无托运、出站快，有可能 11:40–12:00。</p>
+      <p>雨天或赶时间，可以改出租车。未查到「T2 → 蒲汇塘路 118 号」的官方时分和价格。<span class="tbc">未核实</span></p>
+      <p>票价从 2026-12-01 起换了新机制：起步仍是 3 元，起步间距改为 0–4 公里。不要用旧票价。进站前在「Metro 大都会」或「随申行」查即时报价。细则在 <a href="#metro">交通</a>。</p>
+      <p class="links"><a href="https://www.thepaper.cn/newsDetail_forward_24827216">交通委虹桥攻略</a><a href="https://m.sh.bendibao.com/ditie/shike_232.shtml">10 号线时刻（转载）</a><a href="https://fgw.sh.gov.cn/fgw_jjjctk/20261123/f57b63885c514c829ee269ed589ab2b9.html">新票价</a></p>
+    </div>
+
+    <div class="row">
+      <time>13:10 前离桌</time>
+      <strong>午饭 · 小杨生煎</strong>
+      <p>吃完直接去面试楼，路网约 660 米、约 10 分钟，比先回酒店再走更顺。12/06 当天是否开门、有没有位子，还没核实。</p>
+      <article class="pcard">
+        <h3>小杨生煎 <span class="booked">主选</span></h3>
+        <p class="when">天钥桥路 93 号 1A · <a href="tel:021-34240263">021-34240263</a></p>
+        <p>高德坐标 31.193139, 121.441641。PlacesSearch（2026-12-03）显示周日 10:00–22:00。部分本地宝写 06:30–22:30，以电话或当天地图为准。<span class="tbc">未核实</span></p>
+        <p class="links"><a href="https://www.amap.com/place/B00156YNHR">高德</a></p>
+      </article>
+      <div class="warn"><b>13:10 前离开餐桌</b>航班若晚点，午饭改便利店，优先到楼。相机在面试前收进包里。</div>
+      <div class="back"><b>这两馆不要插进来</b>土山湾博物馆（蒲汇塘路 55 号，和酒店同街）和上海电影博物馆（漕溪北路 595 号）都是周二至周日开放、周一闭馆，周日 16:00 停止入馆。面试结束后基本赶不上，不要为它们挤压午饭和到楼的时间。</div>
+    </div>
+
+    <div class="row">
+      <time>13:30–13:40 到楼</time>
+      <strong>面试 · 14:00</strong>
+      <p>上海市徐汇区漕溪北路 375 号，中金国际广场 C 座 8 楼，上海算法创新研究院。高德坐标 31.190403, 121.438488。</p>
+      <p>建议 13:10–13:15 离开酒店或餐馆，13:30–13:40 到楼，留出找 C 座、安检和上 8 楼的时间。预计 16:00 前结束。着装随意，舒服、方便走路和拍照即可。</p>
+      <p>从酒店走：OSM 步行路网测算约 766 米、约 11 分钟（2026-12-03）。这不是高德实时导航，现场可能因绕行略有出入。<span class="tbc">未核实</span> 高德写「徐家汇站 4 号口步行 90 米」，楼宇官网写距徐家汇站约 430–435 米，口径不同。</p>
+      <p class="links"><a href="https://www.zhongjinguoji.cn/">中金国际广场</a><a href="https://www.amap.com/place/B00155LHEY">高德</a></p>
+    </div>
+
+    <h3>16:00 后 · 日落和蓝调</h3>
+    <p class="muted">酒店、面试楼和下面各地之间的步行距离都是路网测算，不是高德或百度实时步行。<span class="tbc">未核实</span></p>
+
+    <div class="row">
+      <time>16:00 后</time>
+      <strong>徐家汇天主堂 · 外观</strong>
+      <p>蒲西路 158 号。从面试楼走过去，路网约 385 米、约 6 分钟。中金国际广场在教堂正对面（楼宇官网）。先在这里拍外观，16:30–17:20 留给书院阳台。</p>
+      <p>参观开放时间是周二至周六 9:00–16:00（15:30 停止入内）。周日、周一不开放参观。门票免费。周日有弥撒（含 18:00）；若进去参加，须按教区参观须知着装。</p>
+      <p class="note">📷 只拍外观。广场正面收双塔，或拍侧边红砖和草坪。夜景灯光由围墙外投射，勾勒尖顶和玫瑰窗。精确亮灯时刻未查到官方钟点。<span class="tbc">未核实</span> 日落后天黑即可再看一眼。晚饭后、20:00 雨来之前，也可以顺路回来补一张夜景。</p>
+      <p class="links"><a href="http://sh.people.com.cn/n2/2025/0814/c134768-41322594.html">夜景灯光</a><a href="http://www.xujiahuiorigin.com/">徐家汇源</a><a href="https://www.meet-in-shanghai.net/cn/guide/xujiahuiyuan-city-walk-611364/">徐家汇源 citywalk</a></p>
+    </div>
+
+    <div class="row">
+      <time>16:30–17:20</time>
+      <strong>徐家汇书院 · 二楼阳台</strong>
+      <p>漕溪北路 158 号。从教堂约 476 米、约 8 分钟。从酒店路网约 640 米、约 10 分钟。免费。官方旅游页写无需预约，周二至周日 9:00–21:00（20:30 停止入馆），周一闭馆。图书馆里保持安静。</p>
+      <p>2023 年报道写二层北侧阳光阅读区正对天主堂，能完整收双钟楼，是热门机位。建议就在这里等 16:51 的日落和蓝调。</p>
+      <p class="note">📷 XF16-55mm 竖幅或横幅都能用。阳台是否全天对访客开放，馆方页没写清；是否限制三脚架或闪光灯，这次也没核到。<span class="tbc">未核实</span> 按一般图书馆习惯即可。</p>
+      <p class="links"><a href="https://www.yicai.com/news/101667980.html">阳台机位报道</a><a href="http://www.xujiahuiorigin.com/">徐家汇源</a></p>
+    </div>
+
+    <div class="row">
+      <time>去武康的路上</time>
+      <strong>徐家汇公园 · 百代小楼外观</strong>
+      <p>衡山路 811 号，公园内。书院到公园约 1.2 公里、约 16 分钟，正好在去武康大楼的路上。</p>
+      <p>公园在 2021 年市绿化市容局延长开放名单里为全年全天开放，2026 年旅行页也如此写，以现场入口为准。<span class="tbc">未核实</span> 百代小楼内部周二至周日 9:00–17:00，16:30 停止入馆。内部现行拍照规定这次没核到。<span class="tbc">未核实</span> 16:00 结束面试后基本赶不上进门。若面试明显早于 16:00，才考虑 16:30 前入馆。</p>
+      <p class="note">📷 在园里拍小红楼外观、水岸和树影。</p>
+    </div>
+
+    <div class="row">
+      <time>灯亮的时候</time>
+      <strong>衡山路梧桐和老洋房</strong>
+      <p>公园到武康大楼约 1.1 公里、约 13 分钟。沿衡山路往东北走一段即可，不必走到头。周日傍晚走这段，正好赶灯亮。日落 16:51。</p>
+      <p class="note">📷 树冠夹道、梧桐光斑，以及沿街老洋房。</p>
+      <p>国际礼拜堂在衡山路 53 号（近乌鲁木齐路）。红砖、铁栅栏和草坪很好看，但从武康大楼再往东，路网约 2 公里、约 28 分钟。市文旅页写「暂不对外开放」。周日礼拜时能否进入，这次未核实。<span class="tbc">未核实</span> 按马路对面的外观来处理。周日不要为它再绕一截。</p>
+      <p class="links"><a href="https://www.amap.com/place/B001513753">礼拜堂高德</a><a href="https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/international-chapel-962107/">礼拜堂文旅页</a></p>
+    </div>
+
+    <div class="row">
+      <time>17:45–18:15</time>
+      <strong>武康大楼 · 夜景</strong>
+      <p>诺曼底公寓。公认机位在斜对面的源点广场：天平路与淮海中路路口约 30° 转角。市文旅和区里改造时专门拓宽，为的就是拍船头／熨斗形立面，不用站到车道里。楼里仍是居民家，不能进门厅和楼道。</p>
+      <p class="note">📷 拍夜灯和路面反光。XF16-55mm 竖幅可以从底层骑楼收到顶。若碰巧带了 XF70-300mm，从同一广场远拉，拉近船头和窗线。不要用长焦拍住户阳台。更柔的西晒留给周一白天。</p>
+      <p class="links"><a href="https://www.meet-in-shanghai.net/cn/news/enjoy-the-beautiful-street-scenery-the-depths-of-the-sycamore-most-shanghai-a-good-place-to-go-at-the-door-of-the-citywalk-line-396644/">源点广场</a></p>
+    </div>
+
+    <div class="row">
+      <time>晚饭</time>
+      <strong>武康路，或转回徐家汇</strong>
+      <p>12/06 当天是否开门、有没有位子，都还没核实。晚饭前先打电话。</p>
+      <article class="pcard">
+        <h3>Franck Bistrot <span class="booked">主选</span></h3>
+        <p class="when">武康路 376 号 · <a href="tel:021-6437-6465">021-6437-6465</a></p>
+        <p>2026 年 3 月上海政务英文稿推荐这里的法式小馆，点名 steak tartare 和 duck leg confit。PlacesSearch / 地图写每日 10:00–22:00。多年指南写周一休息、周日晚餐约 18:00 起。晚饭前务必电话确认是否营业、几点开始。<span class="tbc">未核实</span> 价位偏高，适合一个人坐下来吃一顿。</p>
+        <p class="links"><a href="https://english.shanghai.gov.cn/en-Restaurants/20260324/14a48ae14d9043ad8810e9dace9bd5d3.html">政务英文稿</a></p>
+      </article>
+      <div class="back"><b>备选</b>Franck 不营业或太满，就转回徐家汇商圈吃正餐，或查忆家一宴（南丹东路总店），南丹东路 109 号，近酒店。晚市常见写法是 17:00–21:00 或 17:00–21:30。更适合两人分菜，一人可以少点。去前确认仍在营业、能否接受单人。<span class="tbc">未核实</span> 忆家一宴文定路店有「暂停营业」信息，不要用。</div>
+      <div class="warn"><b>已经下雨的话</b>去港汇恒隆广场（虹桥路 1 号，市文旅页写 10:00–22:00），或回书院（20:30 前入馆）。不要再拉长路线。<p class="links"><a href="https://www.meet-in-shanghai.net/cn/shopping/grand-gateway-hang-lung-plaza-shopping-mall-520108/">港汇恒隆</a></p></div>
+      <div class="warn"><b>不要去</b>港汇鼎泰丰已于 2026-08-03 因租约到期停业。上海小南国已于 2026 年全面停业。<p class="links"><a href="https://www.jiemian.com/article/14864363.html">鼎泰丰停业</a></p></div>
+    </div>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+
+  <section class="daily" id="mon">
+    <div class="day">12 月 7 日 · 周一　｜　上海徐家汇禧玥酒店</div>
+    <h2>雨天街拍，下午返京</h2>
+    <p>早有雨，傍晚转凉，加一层，带折叠伞。周一下午是否还在下雨，出发前再看一眼。中央气象台和另一路预报不一致。<span class="tbc">未核实</span></p>
+    <p>一条线：酒店向北，经天主堂外观 → 衡山路梧桐 → 武康大楼源点广场（当天主片）→ 武康路扫一眼故居外观 → 安福路 RAC 午饭 → 15:15 前折回酒店。</p>
+    <div class="warn"><b>周一都闭馆</b>徐家汇源里的书院、土山湾、徐光启纪念馆、气象博物馆、电影博物馆、钱学森图书馆都闭馆，教堂里面也不开放。宋庆龄故居周一闭馆。适合撑伞走街，用咖啡店和餐厅躲雨。不要为了这些馆改路线。不排外滩。</div>
+
+    <div class="row">
+      <time>约 06:30–10:00</time>
+      <strong>酒店早餐</strong>
+      <p>按平时时段，大约 6:30–10:00，以酒店为准。周一至周五的写法是 06:30–10:00，房费已含双早。另有第三方页面写 07:00–10:00。官网没写清精确时段。<span class="tbc">未核实</span> 若仍是周六至周日 06:30–10:30，周日 10:35 落地时早餐已经结束。</p>
+    </div>
+
+    <div class="row">
+      <time>12:00 前</time>
+      <strong>退房</strong>
+      <p>包可以一路背着。若 12:00 退房后想暂放前台，问一声即可；入住时向柜台确认件数和领取时间。设施含行李寄存免费，这次不是必须步骤。官网没写清周一退房后寄存的细则。<span class="tbc">未核实</span> 15:15 仍回酒店取包。</p>
+    </div>
+
+    <div class="row">
+      <time>退房之后</time>
+      <strong>天主堂外观</strong>
+      <p>酒店到教堂，路网约 780 米、约 12 分钟。周日、周一不开放参观，今天仍然只拍外面。</p>
+      <p class="note">📷 拍湿砖和地面倒影。雨天红砖和地面反光比晴天更有层次。拍完继续往北，不必久留。</p>
+    </div>
+
+    <div class="row">
+      <time>顺路</time>
+      <strong>衡山路梧桐</strong>
+      <p class="note">📷 树冠夹道、梧桐光斑，以及沿街老洋房。</p>
+      <p>国际礼拜堂在衡山路 53 号（近乌鲁木齐路）。红砖、铁栅栏和草坪很好看，但从武康大楼再往东路网约 2 公里、约 28 分钟。午饭前很宽裕、雨又小，再决定要不要往东看一眼。市文旅页写「暂不对外开放」，只拍马路对面外观。</p>
+      <p class="links"><a href="https://www.amap.com/place/B001513753">礼拜堂高德</a><a href="https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/international-chapel-962107/">礼拜堂文旅页</a></p>
+    </div>
+
+    <div class="row">
+      <time>上午慢慢走</time>
+      <strong>武康大楼 · 源点广场</strong>
+      <p>诺曼底公寓，当天的主片。酒店到源点广场，路网约 2.3 公里、约 32 分钟，加上沿途停拍，上午慢慢走刚好。机位在斜对面源点广场，天平路与淮海中路路口约 30° 转角，不用站到车道里。不能进门厅和楼道。</p>
+      <p class="note">📷 雨停或雨小的时候，用路面倒影把船头立面一起收进画面。人少，比周末好拍。XF16-55mm 竖幅从底层骑楼收到顶。XF70-300mm 仍不是必须，只在想拉近船头和窗线时拿出来。不要拍住户阳台。</p>
+      <p class="links"><a href="https://www.meet-in-shanghai.net/cn/news/enjoy-the-beautiful-street-scenery-the-depths-of-the-sycamore-most-shanghai-a-good-place-to-go-at-the-door-of-the-citywalk-line-396644/">源点广场</a></p>
+    </div>
+
+    <div class="row">
+      <time>路过</time>
+      <strong>两处故居 · 看大门</strong>
+      <p>宋庆龄故居，淮海中路 1843 号。源点广场地面指引写距此约 60 米。官网：周二至周日 9:00–17:00，16:30 停止入场，周一闭馆。11 月中旬那次临时闭馆已经结束，不影响这次，但周一本来就不开。看一眼大门即可。</p>
+      <p>巴金故居，武康路 113 号。目前修缮，内部不开放，重开日期未公布。沿武康路走时看一眼大门和院墙即可。</p>
+      <p class="links"><a href="https://www.shsoong-chingling.com/list-canguanyuyue.html">宋庆龄故居官网</a></p>
+    </div>
+
+    <div class="back"><b>上生新所默认不去</b>延安西路 1262 号，园区可进。从武康大楼路网约 1.2 公里、约 15 分钟。来回再加停留，会挤占 15:15 回酒店的时间。只有雨很小、午饭吃得早、确有余量时才考虑。</div>
+
+    <div class="row">
+      <time>午饭</time>
+      <strong>安福路</strong>
+      <p>不必再正式吃一顿晚饭。15:15 前回到酒店。出发前还饿的话，在酒店或宜山路 / 徐家汇地铁站附近买点心，不要为了晚饭再往安福路折返。当天营业和空位未核实。</p>
+      <article class="pcard">
+        <h3>RAC Bar <span class="booked">主选</span></h3>
+        <p class="when">RAC Coffee &amp; Bar · 安福路 322 号 14 幢 1 楼（近武康路）</p>
+        <p>PlacesSearch（2026-12-03）写每天约 9:00–21:00，按这个周一在营业。12/07 是否开门、有没有室内位，出发前再看。<span class="tbc">未核实</span> 招牌是法式荞麦咸可丽饼（galette，火腿、埃曼塔芝士、半熟蛋）。不接受预订。周末早午餐常排队，周一会好一些；下雨就等室内位。周日晚餐这家可能提早结束或没有晚市，所以周日晚饭不要指望它。人均约 130 元（Choice Shanghai，仅作参考）。</p>
+        <p class="links"><a href="https://www.cityguideshanghai.com/zh-hant/restaurants/rac-bar">RAC 介绍</a></p>
+      </article>
+      <div class="back"><b>备选 · Alimentari 安福路店</b>安福路 158–160 号（近乌鲁木齐路），电话 <a href="tel:021-5403-6991">021-5403-6991</a>。营业时间各平台不一致，有的写 09:00–19:00，有的写更长。去前打电话。<span class="tbc">未核实</span></div>
+    </div>
+
+    <div class="row" id="mon-metro">
+      <time>15:15 取包 · 15:30 出发</time>
+      <strong>酒店 → 虹桥 T2</strong>
+      <p>15:15 前回到酒店取包，15:30 出发。按 16:30 到虹桥 T2 安排，当天顺畅也不要晚于 17:00。</p>
+      <ol>
+        <li>酒店步行约 10 分钟到宜山路。</li>
+        <li>3 号线或 4 号线一站到虹桥路，约 3 分钟，再加候车和换乘。<span class="tbc">未核实</span> 分钟数来自首末班表，不是申通官网页当趟查询。</li>
+        <li>10 号线往虹桥火车站方向，到虹桥 2 号航站楼。不要坐反。车程约 16 分钟。<span class="tbc">未核实</span> 来自首班车时刻差和转载时刻表，不是申通官网页当趟查询。</li>
+        <li>航站楼内再走约 3–5 分钟。</li>
+      </ol>
+      <p>门到门预留 40–55 分钟，下雨再放宽。</p>
+      <p>2026-06-29 起，上海市政府公布虹桥国内航班截载（停止值机和托运）为起飞前 30 分钟，春秋为 25 分钟，并写明具体以航司公告为准。东航对无托运旅客另有「一刻行」：计划起飞前 15 分钟完成值机、安检、登机。建议仍按起飞前 90 分钟（16:30）到机场。东航对 MU5121 的单独截载公告没有单独核到，以值机柜台当天屏幕为准。<span class="tbc">未核实</span></p>
+      <p class="links"><a href="#metro">票价和截载</a><a href="https://www.shanghai.gov.cn/nw17239/20260627/dbbe380f820f4981991bed84fe917033.html">截载公告</a></p>
+    </div>
+
+    <div class="row">
+      <time>18:00–20:15</time>
+      <strong>虹桥 T2 → 北京首都 T2</strong>
+      <p>MU5121。18:00 虹桥 T2 起飞，20:15 北京首都 T2 到达。</p>
+    </div>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+
+  <section id="hotel">
+    <div class="day">蒲汇塘路 118 号</div>
+    <h2>上海徐家汇禧玥酒店</h2>
+    <p>JOYA / Joy Inn。静雅大床房，预付双早，¥450 + 100 积分。<span class="booked">订单 2612030330662485</span></p>
+    <div class="warn"><b>免费取消截止</b>当地时间 2026-12-05 17:00。</div>
+    <dl class="facts">
+      <div>
+        <dt>地址</dt>
+        <dd>徐汇区蒲汇塘路 118 号（蒲汇塘路与文定路路口）。坐标（360 地图）31.186936, 121.433105。</dd>
+      </div>
+      <div>
+        <dt>电话</dt>
+        <dd><a href="tel:021-33681237">021-33681237</a></dd>
+      </div>
+      <div>
+        <dt>入住 / 退房</dt>
+        <dd>入住 14:00 后，退房 12:00 前。前台 24 小时，可自助入住（携程政策页，2026-12-03 查阅）。周日 14:00 前房间未必好。</dd>
+      </div>
+      <div>
+        <dt>早餐</dt>
+        <dd>中西自助，房费已含双早。周六至周日 06:30–10:30，周一至周五 06:30–10:00。另有第三方页面写 07:00–10:00，以到店前台为准。按这个时段，周日 10:35 落地时早餐已经结束。周一吃平时那一顿，大约 6:30–10:00。</dd>
+      </div>
+      <div>
+        <dt>行李</dt>
+        <dd>设施含行李寄存免费。这次以双肩包为主，不必寄存。周一若 12:00 退房后暂放前台，入住时确认件数和领取时间，15:15 回来取。</dd>
+      </div>
+    </dl>
+    <p class="note">禧玥官方页未写清早餐精确时段、能否提前入住，以及周一退房后寄存的细则。<span class="tbc">未核实</span></p>
+    <p class="links"><a href="tel:021-33681237">打电话</a><a href="https://hotels.ctrip.com/hotels/15018492.html">携程政策</a><a href="https://m.joyashanghaixujiahui.cn/">酒店官网</a></p>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+
+  <section id="metro">
+    <div class="day">10 号线 + 3 / 4 号线</div>
+    <h2>票价、方向、截载</h2>
+    <p>逐步走法写在 <a href="#sun-metro">周日落地</a> 和 <a href="#mon-metro">周一返程</a>。这里只留容易记错的几条。</p>
+    <div class="ok"><b>方向</b>去酒店：10 号线往基隆路 / 新江湾城（东行），虹桥路换乘 3 号线或 4 号线，一站到宜山路。去机场：原路返回，10 号线改往虹桥火车站。不要坐反。</div>
+    <h3>票价</h3>
+    <p>2026-12-01 起新机制，起步仍是 3 元，起步间距改为 0–4 公里。不要用旧票价。出发前在「Metro 大都会」或「随申行」查即时报价。</p>
+    <h3>截载</h3>
+    <p>2026-06-29 起，上海市政府公布虹桥国内航班截载（停止值机和托运）为起飞前 30 分钟，春秋为 25 分钟，并写明具体以航司公告为准。东航对无托运旅客另有「一刻行」（计划起飞前 15 分钟完成值机、安检、登机）。MU5121 是 18:00 起飞。建议按起飞前 90 分钟到机场，也就是 16:30；当天顺畅也不要晚于 17:00，所以 15:30 离开酒店比较稳。东航对 MU5121 的单独截载公告没有单独核到。<span class="tbc">未核实</span> 以值机柜台当天屏幕为准。</p>
+    <h3>出租车</h3>
+    <p>虹桥 T2 和蒲汇塘路 118 号之间，未查到官方时分和价格。<span class="tbc">未核实</span> 雨天或赶时间可以改出租车。10 号线约 16 分钟、换乘后一站约 3 分钟，都不是申通官网页当趟查询。<span class="tbc">未核实</span></p>
+    <p class="links"><a href="https://fgw.sh.gov.cn/fgw_jjjctk/20261123/f57b63885c514c829ee269ed589ab2b9.html">新票价</a><a href="https://www.shanghai.gov.cn/nw17239/20260627/dbbe380f820f4981991bed84fe917033.html">截载公告</a><a href="https://www.thepaper.cn/newsDetail_forward_24827216">交通委虹桥攻略</a><a href="https://m.sh.bendibao.com/ditie/shike_232.shtml">10 号线时刻（转载）</a></p>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+
+  <section id="open">
+    <div class="day">不要当成已经确认</div>
+    <h2>未核实</h2>
+    <ul>
+      <li>禧玥官方页未写清早餐精确时段、提前入住，以及周一退房后寄存的细则。</li>
+      <li>酒店到面试楼、拍照点之间的步行距离是路网测算，不是高德 / 百度实时步行。</li>
+      <li>10 号线 16 分钟、3 号线一站约 3 分钟，来自首班车时刻差和转载时刻表，不是申通官网页当趟查询。</li>
+      <li>虹桥 T2 ↔ 酒店的出租车时分和价格。</li>
+      <li>东航对 MU5121 的单独截载公告。页面引用的是机场规则，仍以值机柜台当天屏幕为准。</li>
+      <li>天主堂夜景的精确亮灯时刻。</li>
+      <li>书院二楼阳台是否全天对访客开放，当前是否限制三脚架或闪光灯。</li>
+      <li>国际礼拜堂是否仍可在周日礼拜时进入。市文旅页写「暂不对外开放」。</li>
+      <li>徐家汇公园 24 小时开放，依据的是 2021 年市政名单和近期旅行页，以当天门口为准。</li>
+      <li>百代小楼内部现行拍照规定。这次按来不及进门、只拍外观来排。</li>
+      <li>Franck、小杨生煎、Alimentari、忆家一宴南丹东路总店、RAC 在 12/06、12/07 的准确营业状态和空位。美罗城当前官方营业时间。</li>
+      <li>中央气象台与另一路预报对周一下午是否仍下雨的分歧，出行前再看一眼。</li>
+    </ul>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+
+  <section id="src">
+    <div class="day">页面里用到的链接</div>
+    <h2>来源</h2>
+    <p class="links">
+      <a href="https://www.nmc.cn/publish/forecast/ASH/xujiahui.html">中央气象台徐家汇</a>
+      <a href="https://hotels.ctrip.com/hotels/15018492.html">携程酒店政策</a>
+      <a href="https://m.joyashanghaixujiahui.cn/">禧玥官网</a>
+      <a href="https://www.zhongjinguoji.cn/">中金国际广场</a>
+      <a href="https://www.amap.com/place/B00155LHEY">中金国际广场高德</a>
+      <a href="https://www.thepaper.cn/newsDetail_forward_24827216">交通委虹桥公共交通</a>
+      <a href="https://m.sh.bendibao.com/ditie/shike_232.shtml">10 号线时刻（转载）</a>
+      <a href="https://www.shanghai.gov.cn/nw17239/20260627/dbbe380f820f4981991bed84fe917033.html">虹桥截载</a>
+      <a href="https://fgw.sh.gov.cn/fgw_jjjctk/20261123/f57b63885c514c829ee269ed589ab2b9.html">地铁新票价</a>
+      <a href="http://www.xujiahuiorigin.com/">徐家汇源</a>
+      <a href="https://www.meet-in-shanghai.net/cn/guide/xujiahuiyuan-city-walk-611364/">徐家汇源 citywalk</a>
+      <a href="https://www.meet-in-shanghai.net/cn/shopping/grand-gateway-hang-lung-plaza-shopping-mall-520108/">港汇恒隆</a>
+      <a href="https://www.jiemian.com/article/14864363.html">港汇鼎泰丰停业</a>
+      <a href="https://english.shanghai.gov.cn/en-Restaurants/20260324/14a48ae14d9043ad8810e9dace9bd5d3.html">Franck</a>
+      <a href="https://www.cityguideshanghai.com/zh-hant/restaurants/rac-bar">RAC</a>
+      <a href="https://www.amap.com/place/B00156YNHR">小杨生煎</a>
+      <a href="https://www.yicai.com/news/101667980.html">书院阳台</a>
+      <a href="https://www.meet-in-shanghai.net/cn/news/enjoy-the-beautiful-street-scenery-the-depths-of-the-sycamore-most-shanghai-a-good-place-to-go-at-the-door-of-the-citywalk-line-396644/">武康大楼源点广场</a>
+      <a href="https://www.shsoong-chingling.com/list-canguanyuyue.html">宋庆龄故居</a>
+      <a href="http://sh.people.com.cn/n2/2025/0814/c134768-41322594.html">天主堂夜景灯光</a>
+      <a href="https://www.amap.com/place/B001513753">国际礼拜堂高德</a>
+      <a href="https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/international-chapel-962107/">国际礼拜堂文旅页</a>
+    </p>
+    <a class="home" href="#top">回到时间备忘 ↑</a>
+  </section>
+</main>
+</body>
+</html>
