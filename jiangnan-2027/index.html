@@ -239,6 +239,99 @@
     padding-left: 1.2em;
   }
   ol.book li, ul.plain li { margin: 10px 0; }
+  .ticket {
+    margin: 14px 0 0;
+    padding: 14px 14px 12px;
+    background: #f7f3ea;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .ticket-kicker {
+    margin: 0 0 4px;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+  .ticket h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .ticket p { margin: 8px 0; }
+  .ticket .label {
+    display: block;
+    margin: 12px 0 2px;
+    color: var(--celadon-deep);
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .ticket ul {
+    margin: 4px 0 0;
+    padding-left: 1.15em;
+  }
+  .ticket li { margin: 6px 0; }
+  .chan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 4px;
+  }
+  a.official, .mini, a.tel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  a.official {
+    background: var(--celadon);
+    color: #fff;
+  }
+  .mini {
+    background: #e7f1ec;
+    color: var(--celadon-deep);
+  }
+  a.tel {
+    background: #fff;
+    color: var(--celadon-deep);
+    border: 1px solid #b7cfc6;
+  }
+  .whenbox {
+    margin: 8px 0;
+    padding: 10px 12px;
+    background: #fffdf8;
+    border-left: 4px solid #b08948;
+    border-radius: 0 10px 10px 0;
+  }
+  .whenbox p { margin: 4px 0; }
+  ul.checks {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  ul.checks li { margin: 0; }
+  .checkitem {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-top: 1px solid #e6dece;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .checkitem:first-child { border-top: 0; }
+  .checkitem input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+    accent-color: #2a5a50;
+  }
   .hotel {
     padding: 12px 0;
     border-top: 1px solid #ece4d6;
@@ -435,13 +528,112 @@
 
   <section id="tickets">
     <h2>购票与预约</h2>
-    <ol class="book">
-      <li><b>现在</b>：12306 购买 1月10日 G505，两人同一订单选相邻座位</li>
-      <li><b>1月2日 10:45</b>：12306 购买 1月16日 T1679</li>
-      <li><b>1月4日</b>：“苏州园林旅游”购买 1月11日留园门票</li>
-      <li><b>1月5日 08:00</b>：“苏州博物馆全预约”预约 1月12日苏博；“苏州园林旅游”购买拙政园门票</li>
-      <li><b>1月13日</b>：“杭州工艺美术博物馆”预约 1月15日桥西博物馆群</li>
-    </ol>
+    <p class="lead">按下面卡片的日期顺序订。子女照着一步步办，就能把票订完。</p>
+
+    <article class="ticket">
+      <p class="ticket-kicker">1 · 现在就能买，1月2日再抢一张</p>
+      <h3>高铁票（12306）</h3>
+      <span class="label">官方链接</span>
+      <div class="chan">
+        <a class="official" href="https://www.12306.cn/" rel="noopener">铁路 12306 官网</a>
+        <span class="mini">手机「铁路 12306」App</span>
+      </div>
+      <span class="label">放票与购票时间</span>
+      <div class="whenbox">
+        <p><b>现在即可买</b>：1月10日 周日 <b>G505</b>（北京南 09:28 → 苏州北 13:34）</p>
+        <p><b>2027年1月2日 10:45 准点开抢</b>：1月16日 周六 <b>T1679</b>（杭州东 14:19 → 宁德 18:00；杭州东站起售时间为 10:45）</p>
+      </div>
+      <span class="label">购票与选座要点</span>
+      <p>两人放同一订单下单，系统优先分配相邻座位。支持在线选座：二等座建议选 C/D 靠过道方便起身，或选一等座更宽敞。</p>
+      <span class="label">电子客票与乘车凭证</span>
+      <p>全程电子客票，无需取纸质车票。进站、检票、出站直接刷二代身份证原件。发车前在 12306 App 查好检票口、车厢和座位号，截图存到爸妈手机相册方便随时看。如万一忘带实体身份证，可在 12306 App 内申请「电子临时乘车身份证明」。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">2 · 1月4日买留园，1月5日买拙政园</p>
+      <h3>苏州园林：留园（1月11日）和拙政园（1月12日）</h3>
+      <span class="label">官方链接与渠道</span>
+      <div class="chan">
+        <a class="official" href="https://www.szylly.com/" rel="noopener">苏州园林旅游网</a>
+        <span class="mini">微信公众号「苏州园林旅游」</span>
+        <span class="mini">微信小程序「君到苏州」</span>
+      </div>
+      <span class="label">放票时间（提前 7 天，每日 00:00 放票）</span>
+      <div class="whenbox">
+        <p><b>1月4日</b>：购 1月11日（周一）<b>留园</b>（淡季全价 45 元 / 妈妈半价 22.5 元 / 爸爸免票）</p>
+        <p><b>1月5日</b>：购 1月12日（周二）<b>拙政园</b>（淡季全价 70 元 / 妈妈半价 35 元 / 爸爸免票）</p>
+      </div>
+      <span class="label">购票与老人票要点</span>
+      <p>两园均为实名分时段预约，务必提前网上订好，不要当天到门口再买。爸爸（满 70 周岁）免票但仍需在网上实名预约 0 元免票时段名额；妈妈（60–69 周岁）选「半价/老年优惠票」。勿在多个平台重复实名购票。</p>
+      <span class="label">电子票与退改 / 入园</span>
+      <p>下单后保存电子订单二维码截图，入园带身份证原件核验（刷身份证或人脸识别入园）。游览日前一日 24:00 前退票不计爽约；不支持直接改期，如需调整先退票再重订。冬季 07:30 开园，16:30 停止入园，17:00 清园。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">3 · 1月5日 08:00 准点预约</p>
+      <h3>苏州博物馆本馆（1月12日 周二）</h3>
+      <span class="label">官方链接与渠道</span>
+      <div class="chan">
+        <a class="official" href="https://www.szmuseum.com/Other/ReservationTip" rel="noopener">苏州博物馆官方预约页</a>
+        <span class="mini">微信小程序「苏州博物馆全预约」</span>
+      </div>
+      <span class="label">放票时间（提前 7 天，每日 08:00–23:00）</span>
+      <div class="whenbox">
+        <p><b>1月5日 08:00</b> 准点预约 1月12日 09:00 时段（免费）。</p>
+      </div>
+      <span class="label">老人政策与电子凭证</span>
+      <p>60 周岁及以上老人凭本人有效身份证件可享免预约入馆权益（每三个月限一次），但仍建议 1月5日 08:00 线上约好，走预约通道更省心。入馆出示电子预约码 + 本人身份证原件。若用电子身份证，馆方仅认「国家政务服务平台」申领的官方电子身份证，不认普通照片。开放时间周二至周日 09:00–17:00（16:00 停止入馆），周一闭馆。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">4 · 1月10日或11日下午</p>
+      <h3>苏州古运河游船</h3>
+      <span class="label">购票渠道</span>
+      <p>相门码头或新市桥码头现场窗口 / 扫码购票，也可提前在携程 / 美团或微信官方游船小程序买电子票（80 元/人，无老人半价）。</p>
+      <span class="label">电子票与注意要点</span>
+      <p>线上购票后凭电子票二维码在对应码头核销登船。下单时务必核对清楚登船码头（相门码头 vs 新市桥码头）和日游 / 夜游时段，避免买错码头。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">5 · 1月13日 周三，可当天买</p>
+      <h3>湖州南浔古镇：小莲庄、嘉业堂藏书楼和水上巴士</h3>
+      <span class="label">购票渠道</span>
+      <p>南浔古镇街区与百间楼免费开放。仅进小莲庄、嘉业堂藏书楼等小景点需购票，可在小莲庄门口现场买单点票，或在携程 / 美团 /「南浔古镇」小程序买电子票。只逛小莲庄和嘉业堂买单点票更划算，不必买 65–85 元联票。</p>
+      <div class="chan">
+        <span class="mini">微信小程序「南浔古镇」</span>
+        <a class="tel" href="tel:0572-3016999">票务咨询 0572-3016999</a>
+      </div>
+      <span class="label">老人票与入园</span>
+      <p>爸爸（70 周岁以上）凭身份证原件免票；妈妈（60–69 周岁）凭身份证半价。冬季开放 08:00–16:30（16:00 停止入园）。</p>
+      <span class="label">南浔水上巴士（十字港 ↔ 丝绸码头）</span>
+      <p>3 元/人/单程，码头现场微信 / 支付宝扫码或投币，无需提前网购。下午约 16:00 停运，注意返程时间。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">6 · 1月13日预约桥西，其余当天即可</p>
+      <h3>杭州博物馆与水上巴士（1月14日–15日）</h3>
+      <span class="label">中国京杭大运河博物馆（1月14日）</span>
+      <p>免费、免预约，带身份证原件直接入馆，16:00 停止入馆。</p>
+      <span class="label">桥西博物馆群（1月15日：工艺美术、刀剪剑、伞、扇博物馆）</span>
+      <p>免费，需提前 3 天内在微信公众号「杭州工艺美术博物馆」菜单栏【参观预约】预约（1月13日约 1月15日）。约一次四馆通用，当日出示电子预约码或刷身份证原件入馆，服务台可免费租智能导览。开放 09:00–16:30（16:00 停止入馆），周二闭馆。</p>
+      <div class="chan">
+        <span class="mini">微信公众号「杭州工艺美术博物馆」</span>
+        <a class="tel" href="tel:0571-88197511">咨询电话 0571-88197511</a>
+      </div>
+      <span class="label">杭州水上巴士 1 号线（1月15日，运河天地 ↔ 信义坊）</span>
+      <p>3 元/人/单程，无需提前买票。在码头直接刷支付宝「杭州通电子公交卡 / 公交乘车码」或微信乘车码，也可投币。出发前提前帮爸妈在支付宝里开通好「杭州公交乘车码」。</p>
+    </article>
+
+    <article class="ticket">
+      <p class="ticket-kicker">7 · 出发前勾一遍</p>
+      <h3>出行前电子凭证准备清单</h3>
+      <ul class="checks">
+        <li><label class="checkitem"><input type="checkbox"> <span>两人实体二代身份证原件。高铁、所有景区免票 / 半价核验、酒店入住都要用，务必随身带。</span></label></li>
+        <li><label class="checkitem"><input type="checkbox"> <span>「国家政务服务平台」小程序可提前领好官方电子身份证作为备用。</span></label></li>
+        <li><label class="checkitem"><input type="checkbox"> <span>12306 车次 / 检票口 / 座位号截图、苏州园林与博物馆电子预约码截图，统一存进手机相册。</span></label></li>
+        <li><label class="checkitem"><input type="checkbox"> <span>支付宝提前开通「杭州公交乘车码」，坐杭州水上巴士直接刷码。</span></label></li>
+      </ul>
+    </article>
   </section>
 
   <section id="hotels">
