@@ -109,6 +109,7 @@
     text-align: center;
   }
   .jump-grid a.wide { grid-column: span 2; }
+  nav.jump p { margin-bottom: 6px; }
   .jump-grid a.on {
     background: var(--celadon);
     color: #fff;
@@ -120,7 +121,7 @@
     border: 1px solid #e4dccb;
     border-radius: 16px;
     box-shadow: var(--shadow);
-    scroll-margin-top: 188px;
+    scroll-margin-top: 168px;
   }
   h2 {
     margin: 0 0 10px;
@@ -173,10 +174,10 @@
     font-size: 15px;
     letter-spacing: .12em;
     font-weight: 700;
-    scroll-margin-top: 188px;
+    scroll-margin-top: 168px;
   }
   .day {
-    scroll-margin-top: 188px;
+    scroll-margin-top: 168px;
   }
   .day-head {
     margin: 0 0 8px;
@@ -276,10 +277,13 @@
   footer a { font-weight: 700; }
   @media (max-width: 420px) {
     body { font-size: 18px; }
-    .jump-grid { grid-template-columns: repeat(2, 1fr); }
+    nav.jump { padding: 8px; }
+    nav.jump p { display: none; }
+    .jump-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .jump-grid a { min-height: 46px; font-size: 16px; }
     .jump-grid a.wide { grid-column: span 1; }
-    section { padding: 16px 13px 14px; scroll-margin-top: 268px; }
-    .day, .chapter { scroll-margin-top: 268px; }
+    section { padding: 16px 13px 14px; scroll-margin-top: 184px; }
+    .day, .chapter { scroll-margin-top: 184px; }
   }
   @media print {
     body { background: #fff; }
@@ -292,7 +296,7 @@
 <main id="top">
   <header class="hero">
     <small class="eyebrow">江南慢游 · 给爸爸妈妈</small>
-    <h1>爸爸妈妈苏州—南浔—杭州慢游：7天6晚</h1>
+    <h1>爸爸妈妈苏州—南浔—杭州慢游：<br>7天6晚</h1>
     <p class="sub">2027年1月10日 – 1月16日<br>北京 → 苏州 → 湖州南浔 → 杭州 → 宁德</p>
     <a class="back" href="../">← 返回目录</a>
   </header>
@@ -492,7 +496,8 @@
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.jump a"));
   var ids = ["overview", "suzhou", "nanxun", "hangzhou", "tickets", "hotels", "budget"];
   function mark() {
-    var y = window.scrollY + 180;
+    var nav = document.querySelector("nav.jump");
+    var y = window.scrollY + (nav ? nav.getBoundingClientRect().height + 16 : 180);
     var current = ids[0];
     ids.forEach(function (id) {
       var el = document.getElementById(id);
