@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>爸爸妈妈苏州—南浔—杭州慢游：7天6晚</title>
+<style>
+  :root {
+    --paper: #f4efe4;
+    --card: #fffdf8;
+    --ink: #1c2a26;
+    --muted: #3f534c;
+    --celadon: #2a5a50;
+    --celadon-deep: #1d4039;
+    --wash: #dce8e1;
+    --line: #d7cfc0;
+    --time: #7a4e22;
+    --chip: #1f4c43;
+    --chip-bg: #e7f1ec;
+    --gold: #8a6230;
+    --shadow: 0 8px 24px rgba(36, 52, 46, .08);
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 400px at 50% -80px, #e7efe8 0%, transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font: 19px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 12px 48px;
+  }
+  a { color: var(--celadon); }
+  header.hero {
+    padding: 26px 20px 22px;
+    background: linear-gradient(165deg, #234840 0%, #1b3832 58%, #2c5348 100%);
+    color: #f7f3ea;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero .eyebrow {
+    display: block;
+    letter-spacing: .14em;
+    font-size: 14px;
+    color: #d5e6df;
+  }
+  header.hero h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.28;
+    font-weight: 700;
+  }
+  header.hero .sub {
+    margin: 0;
+    color: #e4efe9;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  header.hero .back {
+    display: inline-block;
+    margin-top: 14px;
+    color: #f3e6c8;
+    font-size: 16px;
+  }
+  nav.jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 12px 0;
+    padding: 10px;
+    background: rgba(255, 253, 248, .96);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+  }
+  nav.jump p {
+    margin: 0 4px 8px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .jump-grid a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 4px;
+    background: var(--wash);
+    color: var(--celadon-deep);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .jump-grid a.wide { grid-column: span 2; }
+  .jump-grid a.on {
+    background: var(--celadon);
+    color: #fff;
+  }
+  section {
+    margin: 14px 0;
+    padding: 18px 16px 16px;
+    background: var(--card);
+    border: 1px solid #e4dccb;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 188px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--celadon-deep);
+  }
+  h3 {
+    margin: 4px 0 6px;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  .lead, .note, li, p { overflow-wrap: anywhere; }
+  .lead { margin: 0 0 12px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #f3ead7;
+    color: #6a4a22;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .days {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+  }
+  .days a {
+    display: block;
+    padding: 12px 14px;
+    background: #f7f3ea;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .days strong { display: block; font-size: 18px; }
+  .days span { display: block; margin-top: 2px; color: var(--muted); font-size: 16px; }
+  .chapter {
+    margin: 18px 0 8px;
+    padding: 8px 2px 0;
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: .12em;
+    font-weight: 700;
+    scroll-margin-top: 188px;
+  }
+  .day {
+    scroll-margin-top: 188px;
+  }
+  .day-head {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .stop {
+    padding: 14px 0;
+    border-top: 1px solid #ece4d6;
+  }
+  .stop:first-of-type { border-top: 0; padding-top: 4px; }
+  .when {
+    color: var(--time);
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 18px;
+  }
+  .maps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  a.map {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 52px;
+    padding: 8px 12px;
+    background: var(--chip);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  a.map span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d5ebe4;
+  }
+  .alt {
+    margin-top: 8px;
+    padding: 12px;
+    background: #f7f1e4;
+    border-left: 4px solid #b08948;
+    border-radius: 0 12px 12px 0;
+  }
+  .alt h3 { margin-top: 0; }
+  ol.book, ul.plain {
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+  }
+  ol.book li, ul.plain li { margin: 10px 0; }
+  .hotel {
+    padding: 12px 0;
+    border-top: 1px solid #ece4d6;
+  }
+  .hotel:first-of-type { border-top: 0; }
+  .hotel b { display: block; font-size: 20px; }
+  .fare {
+    margin: 10px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ece4d6;
+  }
+  .fare:first-of-type { border-top: 0; }
+  .fare b { display: block; font-size: 19px; }
+  .fare p { margin: 4px 0 0; color: var(--muted); }
+  .sum {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #eef5f1;
+    border-radius: 12px;
+  }
+  .sum p { margin: 6px 0; }
+  .total {
+    margin-top: 10px;
+    padding: 14px;
+    background: #243f39;
+    color: #f7f3ea;
+    border-radius: 12px;
+  }
+  .total p { margin: 6px 0; }
+  footer {
+    margin: 18px 4px 0;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+  }
+  footer a { font-weight: 700; }
+  @media (max-width: 420px) {
+    body { font-size: 18px; }
+    .jump-grid { grid-template-columns: repeat(2, 1fr); }
+    .jump-grid a.wide { grid-column: span 1; }
+    section { padding: 16px 13px 14px; scroll-margin-top: 268px; }
+    .day, .chapter { scroll-margin-top: 268px; }
+  }
+  @media print {
+    body { background: #fff; }
+    nav.jump, header.hero .back { display: none; }
+    section, header.hero { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main id="top">
+  <header class="hero">
+    <small class="eyebrow">江南慢游 · 给爸爸妈妈</small>
+    <h1>爸爸妈妈苏州—南浔—杭州慢游：7天6晚</h1>
+    <p class="sub">2027年1月10日 – 1月16日<br>北京 → 苏州 → 湖州南浔 → 杭州 → 宁德</p>
+    <a class="back" href="../">← 返回目录</a>
+  </header>
+
+  <nav class="jump" aria-label="快捷跳转">
+    <p>点一下，跳到要看的部分</p>
+    <div class="jump-grid">
+      <a href="#overview">总览</a>
+      <a href="#suzhou">苏州</a>
+      <a href="#nanxun">南浔</a>
+      <a href="#hangzhou">杭州</a>
+      <a href="#tickets" class="wide">购票预约</a>
+      <a href="#hotels">住宿</a>
+      <a href="#budget">预算</a>
+    </div>
+  </nav>
+
+  <section id="overview">
+    <h2>总览</h2>
+    <p class="lead">全程顺路往南，每天约 2,300–3,800 步，中午回酒店午休。</p>
+    <div class="meta">
+      <span class="pill">7 天 6 晚</span>
+      <span class="pill">三地慢游</span>
+      <span class="pill">午休固定</span>
+    </div>
+    <p>绿色按钮可打开高德地图，用来导航或打车。点地点名称即可。</p>
+    <div class="days">
+      <a href="#d1"><strong>Day 1 · 1月10日 周日</strong><span>抵达苏州 · 约 2,300 步</span></a>
+      <a href="#d2"><strong>Day 2 · 1月11日 周一</strong><span>留园和运河游船 · 约 3,500 步</span></a>
+      <a href="#d3"><strong>Day 3 · 1月12日 周二</strong><span>苏博、拙政园，前往南浔 · 约 3,800 步</span></a>
+      <a href="#d4"><strong>Day 4 · 1月13日 周三</strong><span>南浔古镇 · 约 3,300 步</span></a>
+      <a href="#d5"><strong>Day 5 · 1月14日 周四</strong><span>前往杭州拱宸桥 · 约 2,400 步</span></a>
+      <a href="#d6"><strong>Day 6 · 1月15日 周五</strong><span>大运河和桥西街区 · 约 3,200 步</span></a>
+      <a href="#d7"><strong>Day 7 · 1月16日 周六</strong><span>前往宁德 · 约 2,300 步</span></a>
+    </div>
+  </section>
+
+  <p class="chapter" id="suzhou">一、苏州 · Day 1 – Day 3</p>
+
+  <section class="day" id="d1">
+    <p class="day-head">Day 1 · 1月10日 周日 · 住苏州全季</p>
+    <h2>抵达苏州</h2>
+    <div class="meta"><span class="pill">全天步行约 2,300 步</span></div>
+    <article class="stop"><div class="when">08:30</div><h3>打车到北京南站</h3><p class="note">在家吃过早饭后出发</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%8C%97%E4%BA%AC%E5%8D%97%E7%AB%99&city=%E5%8C%97%E4%BA%AC&callnative=1" rel="noopener">北京南站<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">09:28–13:34</div><h3>G505 北京南 → 苏州北</h3><p class="note">午饭在车上吃</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%8B%8F%E5%B7%9E%E5%8C%97%E7%AB%99&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州北站<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">13:45–15:00</div><h3>打车到全季酒店（苏州观前街平江路店）</h3><p class="note">约 16 公里，35–45 分钟，约 50–65 元；入住休息</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">15:00–17:00</div><h3>可选：运河游船或评弹</h3><p class="note">可把明天的运河游船提前到今天 15:30，相门码头离酒店更近，打车约 10–15 分钟；或去酒店附近约 400 米的印象烟雨喝茶听评弹，去前确认当天下午场次</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E7%9B%B8%E9%97%A8%E7%A0%81%E5%A4%B4&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">相门码头<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E6%96%B0%E5%B8%82%E6%A1%A5%E7%A0%81%E5%A4%B4%20%E7%9B%98%E8%83%A5%E8%B7%AF798%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">新市桥码头<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%B0%E8%B1%A1%E7%83%9F%E9%9B%A8%20%E8%AF%84%E5%BC%B9%E6%98%86%E6%9B%B2%E4%B8%9D%E7%AB%B9%20%E8%8C%B6%E9%A6%86%20%E8%A7%82%E5%89%8D%E8%A1%97%E5%BA%97&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">印象烟雨评弹茶馆<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">17:30</div><h3>回酒店或附近吃晚饭</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div></article>
+  </section>
+
+  <section class="day" id="d2">
+    <p class="day-head">Day 2 · 1月11日 周一 · 住苏州全季</p>
+    <h2>留园和运河游船</h2>
+    <div class="meta"><span class="pill">全天步行约 3,500 步</span></div>
+    <article class="stop"><div class="when">08:30</div><h3>从苏州全季打车去留园</h3><p class="note">约 6 公里，20–30 分钟，约 20–28 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E7%95%99%E5%9B%AD%20%E7%95%99%E5%9B%AD%E8%B7%AF338%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">留园<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">09:00–10:45</div><h3>逛留园</h3><p class="note">看中部池塘和东部五峰仙馆，累了在廊亭里坐下赏景</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E7%95%99%E5%9B%AD%20%E7%95%99%E5%9B%AD%E8%B7%AF338%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">留园<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">10:50–11:45</div><h3>午饭：朱鸿兴（石路店）</h3><p class="note">打车约 10–15 分钟，约 13–16 元；吃苏式汤面，去前确认当天营业</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%9C%B1%E9%B8%BF%E5%85%B4%20%E7%9F%B3%E8%B7%AF%E5%BA%97%20%E4%B8%8A%E5%A1%98%E8%A1%9736%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">朱鸿兴石路店<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:45–14:30</div><h3>打车回苏州全季午休</h3><p class="note">约 15–25 分钟，约 16–22 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:30–16:15</div><h3>运河日游船</h3><p class="note">打车约 4.3 公里到新市桥码头，15–25 分钟，约 16–22 元；15:00 左右坐船，往返觅渡桥约 45 分钟，80 元/人</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%96%B0%E5%B8%82%E6%A1%A5%E7%A0%81%E5%A4%B4%20%E7%9B%98%E8%83%A5%E8%B7%AF798%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">新市桥码头<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">16:15</div><h3>打车回苏州全季，17:30 吃晚饭</h3><p class="note">约 15–25 分钟，约 16–22 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div></article>
+    <div class="alt">
+      <article class="stop"><div class="when">备选</div><h3>西园寺</h3><p class="note">从酒店打车约 6 公里、20–30 分钟；可替换下午游船。若头一天已坐过船，下午喝茶或回酒店休息</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%A5%BF%E5%9B%AD%E5%AF%BA%20%E7%95%99%E5%9B%AD%E8%B7%AF&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">西园寺<span>高德导航 / 打车</span></a></div></article>
+    </div>
+  </section>
+
+  <section class="day" id="d3">
+    <p class="day-head">Day 3 · 1月12日 周二 · 住南浔全季</p>
+    <h2>苏博、拙政园，前往南浔</h2>
+    <div class="meta"><span class="pill">全天步行约 3,800 步</span></div>
+    <article class="stop"><div class="when">08:40</div><h3>从苏州全季打车去苏州博物馆本馆</h3><p class="note">约 1.7 公里，10–15 分钟，约 13–16 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%8B%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86%E6%9C%AC%E9%A6%86%20%E4%B8%9C%E5%8C%97%E8%A1%97204%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州博物馆<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">09:00–09:55</div><h3>苏州博物馆</h3><p class="note">免费，看中央大厅和一层展厅</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%8B%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86%E6%9C%AC%E9%A6%86%20%E4%B8%9C%E5%8C%97%E8%A1%97204%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州博物馆<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">10:10–11:10</div><h3>拙政园</h3><p class="note">两处相邻，步行几分钟；看中部远香堂和池塘</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%8B%99%E6%94%BF%E5%9B%AD%20%E4%B8%9C%E5%8C%97%E8%A1%97178%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">拙政园<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:15–12:15</div><h3>午饭：朱鸿兴（齐门路店）</h3><p class="note">打车约 5–10 分钟，约 13–15 元；去前确认当天营业</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%9C%B1%E9%B8%BF%E5%85%B4%20%E9%BD%90%E9%97%A8%E8%B7%AF%E5%BA%97%20%E9%BD%90%E9%97%A8%E8%B7%AF2%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">朱鸿兴齐门路店<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">12:15–16:15</div><h3>打车回苏州全季午休、取行李</h3><p class="note">约 2 公里，10–15 分钟，约 13–16 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">16:30</div><h3>预约直达车 → 全季酒店（湖州南浔店）</h3><p class="note">前一天订车；约 63 公里，1 小时–1 小时 20 分钟，约 180–230 元/车</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">18:00</div><h3>南浔全季入住、吃晚饭</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+  </section>
+
+  <p class="chapter" id="nanxun">二、湖州南浔 · Day 4</p>
+
+  <section class="day" id="d4">
+    <p class="day-head">Day 4 · 1月13日 周三 · 住南浔全季</p>
+    <h2>南浔古镇</h2>
+    <div class="meta"><span class="pill">全天步行约 3,300 步</span></div>
+    <article class="stop"><div class="when">08:50</div><h3>从南浔全季打车去南浔古镇南门</h3><p class="note">酒店离古镇有一段距离，打车约 3 公里，8–15 分钟，约 10–15 元，从南门进小莲庄</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87%20%E5%8D%97%E9%97%A8%20%E4%BA%BA%E7%91%9E%E8%B7%AF&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔南门<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%20%E5%B0%8F%E8%8E%B2%E5%BA%84&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">小莲庄<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">09:10–10:50</div><h3>小莲庄、嘉业堂藏书楼</h3><p class="note">沿小莲庄池塘慢逛，再看旁边的嘉业堂藏书楼</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%20%E5%B0%8F%E8%8E%B2%E5%BA%84&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">小莲庄<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%20%E5%98%89%E4%B8%9A%E5%A0%82%E8%97%8F%E4%B9%A6%E6%A5%BC&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">嘉业堂藏书楼<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:00–11:50</div><h3>打车回南浔全季附近吃午饭</h3><p class="note">约 10–15 分钟，约 10–15 元；尝一碗当地双交面</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:50–14:30</div><h3>南浔全季午休</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:30</div><h3>从南浔全季打车去十字港码头</h3><p class="note">约 4 公里，10–15 分钟，约 10–20 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87%20%E5%8D%81%E5%AD%97%E6%B8%AF%E7%A0%81%E5%A4%B4&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">十字港码头<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:50–15:40</div><h3>南浔水上巴士：十字港 ↔ 丝绸码头</h3><p class="note">3 元/人/单程，沿河看百间楼等古镇水景；单程约 10–15 分钟，下午 16:00 左右结束运营</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87%20%E5%8D%81%E5%AD%97%E6%B8%AF%E7%A0%81%E5%A4%B4&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">十字港码头<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87%20%E4%B8%9D%E7%BB%B8%E7%A0%81%E5%A4%B4&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">丝绸码头<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87%20%E7%99%BE%E9%97%B4%E6%A5%BC&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">百间楼<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">15:40–16:30</div><h3>河边喝茶，打车回南浔全季</h3><p class="note">从十字港码头附近叫车，约 4 公里，10–15 分钟，约 10–20 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">17:30</div><h3>南浔全季或附近吃晚饭</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div></article>
+  </section>
+
+  <p class="chapter" id="hangzhou">三、杭州 · Day 5 – Day 7</p>
+
+  <section class="day" id="d5">
+    <p class="day-head">Day 5 · 1月14日 周四 · 住杭州全季</p>
+    <h2>前往杭州拱宸桥</h2>
+    <div class="meta"><span class="pill">全天步行约 2,400 步</span></div>
+    <article class="stop"><div class="when">09:00</div><h3>南浔全季 → 全季酒店（杭州运河拱宸桥店）</h3><p class="note">前一天预约直达车；约 87 公里，1 小时 10 分–1 小时 35 分，约 280–380 元/车</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:15–12:15</div><h3>杭州全季放行李，附近吃午饭</h3><p class="note">可以吃杭州片儿川</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">12:15–14:15</div><h3>杭州全季午休</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:30–15:50</div><h3>打车去中国京杭大运河博物馆</h3><p class="note">约 3 公里，10–15 分钟，约 13–15 元；免费，免预约，16:00 停止入馆</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%BA%AC%E6%9D%AD%E5%A4%A7%E8%BF%90%E6%B2%B3%E5%8D%9A%E7%89%A9%E9%A6%86%20%E8%BF%90%E6%B2%B3%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA1%E5%8F%B7&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">京杭大运河博物馆<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">15:50–16:20</div><h3>运河文化广场看拱宸桥</h3><p class="note">博物馆外就是运河边，在岸上欣赏拱宸桥</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%BF%90%E6%B2%B3%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">运河文化广场<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E6%8B%B1%E5%AE%B8%E6%A1%A5&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">拱宸桥<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">16:20</div><h3>打车回杭州全季，17:30 附近吃晚饭</h3><p class="note">约 2.2 公里，10–15 分钟，约 13 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+  </section>
+
+  <section class="day" id="d6">
+    <p class="day-head">Day 6 · 1月15日 周五 · 住杭州全季</p>
+    <h2>大运河和桥西街区</h2>
+    <div class="meta"><span class="pill">全天步行约 3,200 步</span></div>
+    <article class="stop"><div class="when">08:45</div><h3>从杭州全季去运河天地码头</h3><p class="note">就在酒店旁，约 400 米，可步行或打车几分钟；这是水上巴士 1 号线北端始发站</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%B0%B4%E4%B8%8A%E5%B7%B4%E5%A3%AB%20%E8%BF%90%E6%B2%B3%E5%A4%A9%E5%9C%B0%E7%A0%81%E5%A4%B4&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">运河天地码头<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">09:00–10:25</div><h3>水上巴士往返：运河天地 ↔ 信义坊</h3><p class="note">往南坐过拱宸桥到信义坊，再换船原路返回拱宸桥东；3 元/人/单程，可用支付宝公交码。返程排队太久就打车去桥西</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%B0%B4%E4%B8%8A%E5%B7%B4%E5%A3%AB%20%E4%BF%A1%E4%B9%89%E5%9D%8A%E7%A0%81%E5%A4%B4&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">信义坊码头<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E6%B0%B4%E4%B8%8A%E5%B7%B4%E5%A3%AB%20%E6%8B%B1%E5%AE%B8%E6%A1%A5%E4%B8%9C%E7%A0%81%E5%A4%B4&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">拱宸桥东码头<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">10:25</div><h3>打车到桥西街区</h3><p class="note">约 2 公里，10 分钟左右，约 13 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%A1%A5%E8%A5%BF%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%20%E5%B0%8F%E6%B2%B3%E8%B7%AF334%E5%8F%B7&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">桥西街区<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">10:35–11:40</div><h3>桥西博物馆、河边喝茶</h3><p class="note">中国伞博物馆、中国扇博物馆、中国刀剪剑博物馆等挑一两个，均免费</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%A1%A5%E8%A5%BF%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%20%E5%B0%8F%E6%B2%B3%E8%B7%AF334%E5%8F%B7&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">桥西街区<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:40–12:20</div><h3>桥西附近吃午饭</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%A1%A5%E8%A5%BF%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%20%E5%B0%8F%E6%B2%B3%E8%B7%AF334%E5%8F%B7&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">桥西街区<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">12:20–14:30</div><h3>打车回杭州全季午休</h3><p class="note">约 1.7 公里，同一侧河岸，约 5–10 分钟，约 13 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:40–16:40</div><h3>可选：西湖或小河直街</h3><p class="note">天气好就打车约 10.7 公里去湖滨，约 30–45 分钟、35–45 元，坐西湖环湖观光车，全程约 40 元/人。也可以打车约 3.4 公里、10–15 分钟去小河直街喝茶，约 13–18 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E8%A5%BF%E6%B9%96%20%E6%B9%96%E6%BB%A8%E5%85%AC%E5%9B%AD&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">西湖湖滨公园<span>高德导航 / 打车</span></a><a class="map" href="https://uri.amap.com/search?keyword=%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">小河直街<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">16:40</div><h3>打车回杭州全季，17:30 附近吃晚饭</h3><p class="note">从小河直街约 2.5 公里，10–15 分钟</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <div class="alt">
+      <article class="stop"><div class="when">备选</div><h3>运河雅韵日游船</h3><p class="note">水上巴士排队太久，可打车到拱宸桥旅游码头改坐；日游 10:00–17:00，限时价 39.9 元/人</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%8B%B1%E5%AE%B8%E6%A1%A5%E6%97%85%E6%B8%B8%E7%A0%81%E5%A4%B4&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">拱宸桥旅游码头<span>高德导航 / 打车</span></a></div></article>
+    </div>
+  </section>
+
+  <section class="day" id="d7">
+    <p class="day-head">Day 7 · 1月16日 周六 · 到达宁德</p>
+    <h2>前往宁德</h2>
+    <div class="meta"><span class="pill">全天步行约 2,300 步</span></div>
+    <article class="stop"><div class="when">上午</div><h3>睡到自然醒，吃早饭</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">11:15–12:00</div><h3>杭州全季吃午饭、退房</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">12:30</div><h3>从杭州全季打车去杭州东站</h3><p class="note">约 11–12 公里，30–40 分钟，约 35–50 元</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州东站<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">14:19–18:00</div><h3>T1679 杭州东 → 宁德</h3><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%AE%81%E5%BE%B7%E7%AB%99&city=%E5%AE%81%E5%BE%B7&callnative=1" rel="noopener">宁德站<span>高德导航 / 打车</span></a></div></article>
+    <article class="stop"><div class="when">18:00</div><h3>到达宁德站</h3><p class="note">家人接站或打车回家</p><div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%AE%81%E5%BE%B7%E7%AB%99&city=%E5%AE%81%E5%BE%B7&callnative=1" rel="noopener">宁德站<span>高德导航 / 打车</span></a></div></article>
+  </section>
+
+  <section id="tickets">
+    <h2>购票与预约</h2>
+    <ol class="book">
+      <li><b>现在</b>：12306 购买 1月10日 G505，两人同一订单选相邻座位</li>
+      <li><b>1月2日 10:45</b>：12306 购买 1月16日 T1679</li>
+      <li><b>1月4日</b>：“苏州园林旅游”购买 1月11日留园门票</li>
+      <li><b>1月5日 08:00</b>：“苏州博物馆全预约”预约 1月12日苏博；“苏州园林旅游”购买拙政园门票</li>
+      <li><b>1月13日</b>：“杭州工艺美术博物馆”预约 1月15日桥西博物馆群</li>
+    </ol>
+  </section>
+
+  <section id="hotels">
+    <h2>住宿</h2>
+    <div class="hotel">
+      <b>苏州 · 1月10日–12日</b>
+      <p>全季酒店（苏州观前街平江路店）<br>姑苏区临顿路落瓜桥下塘66号</p>
+      <div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E8%8B%8F%E5%B7%9E%E8%A7%82%E5%89%8D%E8%A1%97%E5%B9%B3%E6%B1%9F%E8%B7%AF%E5%BA%97%20%E5%A7%91%E8%8B%8F%E5%8C%BA%E4%B8%B4%E9%A1%BF%E8%B7%AF%E8%90%BD%E7%93%9C%E6%A1%A5%E4%B8%8B%E5%A1%9866%E5%8F%B7&city=%E8%8B%8F%E5%B7%9E&callnative=1" rel="noopener">苏州全季<span>高德导航 / 打车</span></a></div>
+    </div>
+    <div class="hotel">
+      <b>南浔 · 1月12日–14日</b>
+      <p>全季酒店（湖州南浔店）<br>南浔区虹阳路997号</p>
+      <div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%B9%96%E5%B7%9E%E5%8D%97%E6%B5%94%E5%BA%97%20%E5%8D%97%E6%B5%94%E5%8C%BA%E8%99%B9%E9%98%B3%E8%B7%AF997%E5%8F%B7&city=%E6%B9%96%E5%B7%9E&callnative=1" rel="noopener">南浔全季<span>高德导航 / 打车</span></a></div>
+    </div>
+    <div class="hotel">
+      <b>杭州 · 1月14日–16日</b>
+      <p>全季酒店（杭州运河拱宸桥店）<br>拱墅区花园岗街6号桥市大厦1幢</p>
+      <div class="maps"><a class="map" href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%20%E6%9D%AD%E5%B7%9E%E8%BF%90%E6%B2%B3%E6%8B%B1%E5%AE%B8%E6%A1%A5%E5%BA%97%20%E6%8B%B1%E5%A2%85%E5%8C%BA%E8%8A%B1%E5%9B%AD%E5%B2%97%E8%A1%976%E5%8F%B7%E6%A1%A5%E5%B8%82%E5%A4%A7%E5%8E%A61%E5%B9%A2&city=%E6%9D%AD%E5%B7%9E&callnative=1" rel="noopener">杭州全季<span>高德导航 / 打车</span></a></div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <h2>费用预算</h2>
+    <p class="lead">门票爸爸满 70 岁免票，妈妈按 60–69 岁半价，带身份证即可；船费按全价计算。苏州博物馆及杭州各博物馆免费。</p>
+    <div class="fare"><b>留园</b><p>爸爸 免费，妈妈 22.5 元，合计 22.5 元</p></div>
+    <div class="fare"><b>拙政园</b><p>爸爸 免费，妈妈 35 元，合计 35 元</p></div>
+    <div class="fare"><b>南浔小莲庄及嘉业堂藏书楼（参考价）</b><p>爸爸 免费，妈妈 12.5 元，合计 12.5 元</p></div>
+    <div class="fare"><b>苏州运河游船</b><p>爸爸 80 元，妈妈 80 元，合计 160 元</p></div>
+    <div class="fare"><b>南浔水上巴士往返</b><p>爸爸 6 元，妈妈 6 元，合计 12 元</p></div>
+    <div class="fare"><b>杭州水上巴士往返</b><p>爸爸 6 元，妈妈 6 元，合计 12 元</p></div>
+    <div class="fare"><b>游览合计</b><p>爸爸 92 元，妈妈 162 元，两人合计 254 元</p></div>
+    <div class="sum">
+      <p><b>两人总预算</b></p>
+      <p>1月10日 G505：二等座 1,308 元 / 一等座 2,094 元</p>
+      <p>1月16日 T1679：二等座 538 元 / 一等座 858 元</p>
+      <p>苏州 → 南浔 → 杭州直达车：460–610 元</p>
+      <p>门票和游船：254 元</p>
+    </div>
+    <div class="total">
+      <p><b>总计</b>（不含酒店、餐饮、市内打车和可选的西湖观光车）</p>
+      <p>二等座 2,560–2,710 元</p>
+      <p>一等座 3,666–3,816 元</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="#top">回到顶部</a> · <a href="../">返回目录</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.jump a"));
+  var ids = ["overview", "suzhou", "nanxun", "hangzhou", "tickets", "hotels", "budget"];
+  function mark() {
+    var y = window.scrollY + 180;
+    var current = ids[0];
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && (el.getBoundingClientRect().top + window.scrollY) <= y) current = id;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle("on", a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+</script>
+</body>
+</html>
