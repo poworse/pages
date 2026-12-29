@@ -296,7 +296,7 @@
 <main id="top">
   <header class="hero">
     <small class="eyebrow">江南慢游 · 给爸爸妈妈</small>
-    <h1>爸爸妈妈苏州—南浔—杭州慢游：<br>7天6晚</h1>
+    <h1>爸爸妈妈<br>苏州—南浔—杭州慢游：<br>7天6晚</h1>
     <p class="sub">2027年1月10日 – 1月16日<br>北京 → 苏州 → 湖州南浔 → 杭州 → 宁德</p>
     <a class="back" href="../">← 返回目录</a>
   </header>
@@ -497,7 +497,7 @@
   var ids = ["overview", "suzhou", "nanxun", "hangzhou", "tickets", "hotels", "budget"];
   function mark() {
     var nav = document.querySelector("nav.jump");
-    var y = window.scrollY + (nav ? nav.getBoundingClientRect().height + 16 : 180);
+    var y = window.scrollY + (nav ? nav.getBoundingClientRect().height + 28 : 200);
     var current = ids[0];
     ids.forEach(function (id) {
       var el = document.getElementById(id);
@@ -508,6 +508,7 @@
     });
   }
   window.addEventListener("scroll", mark, { passive: true });
+  window.addEventListener("hashchange", mark);
   mark();
 })();
 </script>
